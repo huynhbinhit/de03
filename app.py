@@ -85,6 +85,7 @@ def home(environ, start_response):
 <title>De 04 | repo de03 | DH52300120</title>
 <body style="font-family:Segoe UI,sans-serif;max-width:720px;margin:40px auto;padding:0 16px">
 <h1>{escape(TITLE)}</h1>
+    <h1>Xin chào 123</h1>
 <p>Che do DB: <strong>{escape(DB_MODE.upper())}</strong></p>
 <h2>Bang user(id, name)</h2>
 <table border="1" cellpadding="8" cellspacing="0">
