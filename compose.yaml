@@ -1,0 +1,34 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-RootPass_123}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-oss_de03}
+      MYSQL_USER: ${MYSQL_USER:-student}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-StudentPass_123}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+
+  web:
+    build: .
+    image: ${DOCKER_USER:-huynhbinhit}/de03-web:latest
+    ports:
+      - "127.0.0.1:8184:8000"
+    environment:
+      DB_MODE: mysql
+      MYSQL_HOST: db
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-oss_de03}
+      MYSQL_USER: ${MYSQL_USER:-student}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-StudentPass_123}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
