@@ -1,0 +1,29 @@
+name: CI/CD Deploy de03 to Render
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: render-main
+  cancel-in-progress: false
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run unit check
+        run: python check.py
+      - name: Trigger Render Deploy
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          HOOK: ${{ secrets.DEPLOY_HOOK }}
+        run: |
+          test -n "$HOOK"
+          curl -fsS -X POST "$HOOK" -o /dev/null
