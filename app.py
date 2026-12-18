@@ -5,7 +5,7 @@ from html import escape
 from pathlib import Path
 from wsgiref.simple_server import make_server
 
-TITLE = "Le Huynh Phuc Binh - DH52300120 - De 04 (repo de03) - V1"
+TITLE = "Le Huynh Phuc Binh - DH52300120 - De 04 (repo de03) - V2 (PR merged)"
 DB_MODE = os.getenv("DB_MODE", "sqlite").lower()
 SQLITE_PATH = Path(os.getenv("DATA_DIR", "data")) / "users.db"
 
